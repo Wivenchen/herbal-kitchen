@@ -1,0 +1,57 @@
+/* 全站統一鎖定手機直式比例（桌機與手機皆維持直式置中） */
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #17271e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+}
+
+main {
+  width: min(100vw, calc(100dvh * 9 / 19.5));
+  max-width: 430px;
+  height: 100dvh;
+  max-height: 932px;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px max(8px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: #f6f4ec;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+#app {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.compactGame #app {
+  overflow: hidden;
+}
+
+/* 氣球加快飄動與加大晃動幅度 */
+.floatball {
+  animation-name: skyFloat;
+  animation-duration: 0.7s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-iteration-count: infinite !important;
+  animation-direction: alternate !important;
+}
+
+@keyframes skyFloat {
+  from {
+    transform: translate(-65%, -67%);
+  }
+  to {
+    transform: translate(-35%, -33%);
+  }
+}
